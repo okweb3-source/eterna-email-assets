@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Eterna email signature</title>
+<style>
+  :root { --ink:#181726; --muted:#56546a; --accent:#9B8BF7; --line:#e0deec; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial,Helvetica,sans-serif; color:var(--ink); background:#f4f3fb; }
+  .wrap { max-width:680px; margin:0 auto; padding:28px 20px 60px; }
+  .header { background:var(--ink); border-radius:16px; padding:22px 26px; display:flex; align-items:center; gap:16px; }
+  .header img { width:50px; height:50px; border-radius:12px; display:block; }
+  .header h1 { color:#fff; font-size:20px; margin:0; letter-spacing:-0.3px; }
+  .header p { color:#a59fd0; font-size:13px; margin:3px 0 0; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px 22px; margin-top:18px; }
+  .kicker { font-size:11px; font-weight:bold; letter-spacing:1.2px; text-transform:uppercase; color:var(--accent); margin:0 0 12px; }
+  label { display:block; font-size:12px; color:var(--muted); margin:10px 0 4px; font-weight:bold; }
+  input { width:100%; padding:9px 11px; border:1px solid var(--line); border-radius:8px; font-size:14px; color:var(--ink); }
+  .preview { border:1px dashed var(--line); border-radius:12px; padding:6px 18px 16px; margin-top:8px; }
+  .btn { display:inline-block; border:0; cursor:pointer; background:var(--accent); color:var(--ink); font-size:15px; font-weight:bold; padding:13px 24px; border-radius:10px; margin-top:16px; }
+  .btn:active { transform:translateY(1px); }
+  .ok { display:none; color:#1c8a5a; font-weight:bold; font-size:13px; margin-left:12px; }
+  ol { margin:8px 0 0; padding-left:20px; } ol li { font-size:13px; line-height:22px; }
+  .small { font-size:12px; color:var(--muted); line-height:18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="header">
+    <img src="https://cdn.jsdelivr.net/gh/okweb3-source/eterna-email-assets@main/eterna-logo.png" alt="Eterna">
+    <div><h1>Your Eterna email signature</h1><p>Fill in your details &rarr; click Copy &rarr; paste into Gmail. ~60 seconds.</p></div>
+  </div>
+
+  <div class="card">
+    <div class="kicker">1 &nbsp;·&nbsp; Your details</div>
+    <label>Name</label><input id="name" placeholder="Jane Doe">
+    <label>Title</label><input id="title" placeholder="Head of Growth">
+    <label>Email</label><input id="email" placeholder="jane.doe@ferngroup.ae">
+  </div>
+
+  <div class="card">
+    <div class="kicker">2 &nbsp;·&nbsp; Preview</div>
+    <div class="preview" id="sig"></div>
+    <button class="btn" id="copyBtn">Copy signature</button>
+    <span class="ok" id="ok">Copied! Now paste it into Gmail &darr;</span>
+  </div>
+
+  <div class="card">
+    <div class="kicker">3 &nbsp;·&nbsp; Paste into Gmail</div>
+    <ol>
+      <li>Gmail &rarr; gear icon &rarr; <b>See all settings</b> &rarr; <b>General</b> &rarr; <b>Signature</b>.</li>
+      <li>Click <b>Create new</b>, name it <b>Eterna</b>, click in the box, and <b>paste</b> (Cmd/Ctrl + V).</li>
+      <li>Under <b>Signature defaults</b>, pick <b>Eterna</b> for new emails <b>and</b> replies &rarr; <b>Save Changes</b>.</li>
+    </ol>
+    <p class="small" style="margin-top:12px;">The Eterna logo is hosted, so it appears automatically — nothing to install. Questions? Reply to Oliver's email.</p>
+  </div>
+</div>
+
+<script>
+  var LOGO = "https://cdn.jsdelivr.net/gh/okweb3-source/eterna-email-assets@main/eterna-logo.png";
+  function esc(s){ return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function sigHTML(name, title, email){
+    return '<table cellpadding="0" cellspacing="0" border="0" role="presentation" width="600" style="border-collapse:collapse;width:600px;max-width:100%;font-family:Arial,Helvetica,sans-serif;"><tr><td style="height:14px;line-height:14px;font-size:0;">&nbsp;</td></tr><tr><td height="1" bgcolor="#e0deec" style="height:1px;line-height:1px;font-size:1px;background-color:#e0deec;">&nbsp;</td></tr><tr><td style="height:18px;line-height:18px;font-size:0;">&nbsp;</td></tr></table>'
+      + '<table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;font-family:Arial,Helvetica,sans-serif;max-width:600px;"><tr><td valign="top"><img src="' + LOGO + '" width="56" height="56" alt="Eterna" style="display:block;border-radius:12px;border:0;"></td><td width="18" style="width:18px;font-size:0;line-height:0;">&nbsp;</td><td valign="top"><table cellpadding="0" cellspacing="0" border="0" role="presentation" style="border-collapse:collapse;">'
+      + '<tr><td style="font-size:17px;line-height:22px;font-weight:bold;color:#181726;letter-spacing:-0.2px;">' + esc(name) + '</td></tr>'
+      + '<tr><td style="font-size:13px;line-height:19px;color:#181726;padding-top:2px;">' + esc(title) + '</td></tr>'
+      + '<tr><td style="font-size:13px;line-height:19px;color:#56546a;padding-top:1px;"><span style="color:#181726;font-weight:bold;">Eterna</span>&nbsp;&middot;&nbsp;The Perp Hybrid Exchange</td></tr>'
+      + '<tr><td style="padding-top:14px;font-size:12px;line-height:18px;color:#56546a;"><a href="mailto:' + esc(email) + '" style="color:#181726;text-decoration:none;font-weight:bold;">' + esc(email) + '</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="https://eterna.exchange" style="color:#181726;text-decoration:none;">eterna.exchange</a>&nbsp;&nbsp;&middot;&nbsp;&nbsp;<a href="https://x.com/Eterna_Hybrid" style="color:#181726;text-decoration:none;">@Eterna_Hybrid</a></td></tr>'
+      + '</table></td></tr></table>';
+  }
+  var p = new URLSearchParams(location.search);
+  var elName = document.getElementById('name'), elTitle = document.getElementById('title'), elEmail = document.getElementById('email');
+  elName.value = p.get('name') || ''; elTitle.value = p.get('title') || ''; elEmail.value = p.get('email') || '';
+  function render(){ document.getElementById('sig').innerHTML = sigHTML(elName.value || 'Your Name', elTitle.value || 'Your Title', elEmail.value || 'you@ferngroup.ae'); }
+  [elName, elTitle, elEmail].forEach(function(el){ el.addEventListener('input', render); });
+  render();
+
+  document.getElementById('copyBtn').addEventListener('click', async function(){
+    var node = document.getElementById('sig');
+    var html = node.innerHTML;
+    try {
+      await navigator.clipboard.write([ new ClipboardItem({
+        'text/html': new Blob([html], {type:'text/html'}),
+        'text/plain': new Blob([node.innerText], {type:'text/plain'})
+      }) ]);
+    } catch (e) {
+      var range = document.createRange(); range.selectNode(node);
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      try { document.execCommand('copy'); } catch (e2) {}
+      sel.removeAllRanges();
+    }
+    var ok = document.getElementById('ok'); ok.style.display = 'inline'; setTimeout(function(){ ok.style.display='none'; }, 4000);
+  });
+</script>
+</body>
+</html>
